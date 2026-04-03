@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gundam Sudarshan – Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #141414;
+    --bg3: #1a1a1a;
+    --card: #181818;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0ede8;
+    --muted: #888;
+    --accent: #c8f542;
+    --accent2: #7fff6e;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent);
+    color: #0d0d0d;
+    text-decoration: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-cta:hover { transform: scale(1.04); opacity: 0.9; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,245,66,0.07) 0%, transparent 70%);
+    right: -100px; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero-content { max-width: 780px; }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0d0d;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s;
+  }
+  .btn-primary:hover { transform: scale(1.03); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: var(--bg3); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .about-text p {
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .info-item { }
+  .info-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+  .info-val { font-size: 0.95rem; color: var(--text); font-weight: 400; }
+  .about-visual {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+  .av-title {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+  }
+  .skill-name { font-size: 0.9rem; color: var(--text); }
+  .skill-bar-wrap { width: 55%; height: 6px; background: var(--bg3); border-radius: 100px; overflow: hidden; }
+  .skill-bar { height: 100%; border-radius: 100px; background: var(--accent); transition: width 1s ease; }
+
+  /* ── EXPERIENCE ── */
+  #experience { }
+  .exp-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .exp-card:hover {
+    border-color: rgba(200,245,66,0.25);
+    transform: translateY(-2px);
+  }
+  .exp-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .exp-role {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .exp-company { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.5rem; }
+  .exp-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+  .exp-duration {
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 0.25rem;
+  }
+
+  /* ── PROJECTS / SKILLS ── */
+  #skills { background: var(--bg2); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .skill-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-chip:hover { border-color: rgba(200,245,66,0.3); transform: translateY(-3px); }
+  .skill-chip-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--bg3);
+    margin: 0 auto 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .skill-chip-name { font-size: 0.85rem; font-weight: 500; }
+  .skill-chip-cat { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ── PROJECTS ── */
+  #projects { }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .proj-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .proj-card:hover { transform: translateY(-4px); border-color: rgba(200,245,66,0.2); }
+  .proj-header {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-header .ph-text { position: relative; z-index: 1; }
+  .proj-body { padding: 1.5rem; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+  .proj-tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+    background: var(--bg3);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .proj-name { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .proj-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); }
+  .contact-wrap {
+    max-width: 600px;
+    margin: 3rem auto 0;
+    text-align: center;
+  }
+  .contact-email {
+    display: inline-block;
+    margin: 1.5rem 0;
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .contact-email:hover { border-color: var(--accent); }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .exp-card { grid-template-columns: auto 1fr; }
+    .exp-duration { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero-stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#home">GS<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:sudarshan29042000@gmail.com">Hire Me</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">
+      <span class="dot"></span>
+      Available for opportunities
+    </div>
+    <h1 class="fade-up">
+      Hi, I'm<br /><em>Sudarshan</em><br />Software Engineer
+    </h1>
+    <p class="hero-desc fade-up">
+      I build mobile and web apps that solve real problems — working with React Native, Flutter, Spring Boot, and Node.js to craft smooth user experiences and robust backend systems.
+    </p>
+    <div class="hero-actions fade-up">
+      <a class="btn-primary" href="#projects">View Projects</a>
+      <a class="btn-ghost" href="#contact">Let's Talk</a>
+    </div>
+    <div class="hero-stats fade-up">
+      <div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Core Frameworks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-tag fade-up">About Me</div>
+  <h2 class="section-title fade-up">Passionate about building <br />meaningful digital products</h2>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>
+        I'm a <strong>Software Engineer at DBQ Technologies</strong> in Bengaluru, with a love for clean interfaces and solid engineering. From mobile apps to full-stack platforms, I enjoy the full journey from idea to deployment.
+      </p>
+      <p>
+        I've built projects like <strong>tenant management systems</strong> and a <strong>Flutter-based currency exchange app</strong> with real-time conversion. I thrive on debugging, performance improvements, and continuous learning.
+      </p>
+      <p>
+        My background in Mechanical Engineering gives me a unique analytical edge — I approach every problem like an engineering challenge: structured, methodical, and creative.
+      </p>
+      <div class="about-info">
+        <div class="info-item">
+          <div class="info-label">Location</div>
+          <div class="info-val">Bengaluru, India</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Status</div>
+          <div class="info-val" style="color: var(--accent);">Open to Work</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Phone</div>
+          <div class="info-val">+91 73496 33550</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Education</div>
+          <div class="info-val">B.Tech, Mech. Engg.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual fade-up">
+      <div class="av-title">Proficiency</div>
+      <div class="skill-row"><span class="skill-name">Flutter</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">React Native</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">ReactJS</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Node.js</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Spring Boot</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:68%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Tailwind CSS</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-tag fade-up">Career</div>
+  <h2 class="section-title fade-up">Work Experience</h2>
+  <p class="section-sub fade-up">Building real products for real users across mobile and web platforms.</p>
+  <div class="exp-list">
+    <div class="exp-card fade-up">
+      <div class="exp-icon">D</div>
+      <div>
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-company">DBQ Technologies Private Limited</div>
+        <div class="exp-desc">
+          Building mobile and web applications with React Native and Flutter. Delivering smooth user experiences and strong backend integrations, contributing to the company's product roadmap in Bengaluru.
+        </div>
+      </div>
+      <div class="exp-duration">Jun 2024 – Present</div>
+    </div>
+    <div class="exp-card fade-up">
+      <div class="exp-icon">J</div>
+      <div>
+        <div class="exp-role">ReactJS Developer</div>
+        <div class="exp-company">Java Home Cloud</div>
+        <div class="exp-desc">
+          Developed responsive web applications using ReactJS, Tailwind CSS and modern frontend tooling. Collaborated closely with backend teams and contributed to delivering clean, performant interfaces.
+        </div>
+      </div>
+      <div class="exp-duration">May 2023 – May 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-tag fade-up">Tech Stack</div>
+  <h2 class="section-title fade-up">Skills & Tools</h2>
+  <p class="section-sub fade-up">The technologies I work with to bring ideas to life.</p>
+  <div class="skills-grid">
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">📱</div><div class="skill-chip-name">Flutter</div><div class="skill-chip-cat">Mobile</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">⚛️</div><div class="skill-chip-name">React Native</div><div class="skill-chip-cat">Mobile</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">🌐</div><div class="skill-chip-name">ReactJS</div><div class="skill-chip-cat">Frontend</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">🎨</div><div class="skill-chip-name">Tailwind CSS</div><div class="skill-chip-cat">Styling</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">🟢</div><div class="skill-chip-name">Node.js</div><div class="skill-chip-cat">Backend</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">☕</div><div class="skill-chip-name">Spring Boot</div><div class="skill-chip-cat">Backend</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">🔥</div><div class="skill-chip-name">Firebase</div><div class="skill-chip-cat">Platform</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">🗄️</div><div class="skill-chip-name">MySQL</div><div class="skill-chip-cat">Database</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">🐙</div><div class="skill-chip-name">Git & GitHub</div><div class="skill-chip-cat">Version Control</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">🐋</div><div class="skill-chip-name">Docker</div><div class="skill-chip-cat">DevOps</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">📲</div><div class="skill-chip-name">Dart</div><div class="skill-chip-cat">Language</div></div>
+    <div class="skill-chip fade-up"><div class="skill-chip-icon">☕</div><div class="skill-chip-name">Java</div><div class="skill-chip-cat">Language</div></div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-tag fade-up">Work</div>
+  <h2 class="section-title fade-up">Featured Projects</h2>
+  <p class="section-sub fade-up">Things I've built that solve real-world problems.</p>
+  <div class="proj-grid">
+    <div class="proj-card fade-up">
+      <div class="proj-header" style="background: linear-gradient(135deg, #1a2a1a, #0d1a0d);">
+        <span class="ph-text" style="color: var(--accent);">TMS</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">Flutter</span>
+          <span class="proj-tag">Firebase</span>
+          <span class="proj-tag">Dart</span>
+        </div>
+        <div class="proj-name">Tenant Management System</div>
+        <div class="proj-desc">A full-featured property management app for landlords and tenants — handling rent tracking, maintenance requests, and communication in one seamless experience.</div>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-header" style="background: linear-gradient(135deg, #1a1a2a, #0d0d1a);">
+        <span class="ph-text" style="color: #a89cf7;">FX</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">Flutter</span>
+          <span class="proj-tag">REST API</span>
+          <span class="proj-tag">Dart</span>
+        </div>
+        <div class="proj-name">Currency Exchange App</div>
+        <div class="proj-desc">A Flutter-based real-time currency converter with live exchange rates, clean UI, and support for 150+ currencies. Built with simplicity and performance in mind.</div>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-header" style="background: linear-gradient(135deg, #1a1014, #0d0a0c);">
+        <span class="ph-text" style="color: #f472b6;">RN</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="proj-tag">React Native</span>
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">MongoDB</span>
+        </div>
+        <div class="proj-name">React Native App</div>
+        <div class="proj-desc">Cross-platform mobile application developed with React Native and a Node.js backend, focusing on real-time data, clean architecture, and seamless UX for Android and iOS.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-tag fade-up" style="text-align:center">Contact</div>
+  <h2 class="section-title fade-up" style="text-align:center">Let's build something<br/>meaningful together</h2>
+  <div class="contact-wrap fade-up">
+    <p class="section-sub" style="text-align:center; margin: 0 auto;">
+      Whether it's a new project, a job opportunity, or just a chat about tech — my inbox is always open.
+    </p>
+    <a class="contact-email" href="mailto:sudarshan29042000@gmail.com">sudarshan29042000@gmail.com</a>
+    <div class="contact-links">
+      <a class="contact-link" href="https://www.linkedin.com/in/gundamsudarshan-37370a249" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        LinkedIn
+      </a>
+      <a class="contact-link" href="tel:+917349633550">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        +91 73496 33550
+      </a>
+      <a class="contact-link" href="https://github.com/" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <div style="margin-top: 2.5rem;">
+      <a class="btn-primary" href="mailto:sudarshan29042000@gmail.com">Send me a message →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span>© 2025 Gundam Sudarshan. All rights reserved.</span>
+  <span style="color: #444;">Built with ❤ in Bengaluru</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
